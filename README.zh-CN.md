@@ -247,8 +247,8 @@ $env:LABEL_STUDIO_API_KEY = "你的本机Access Token"
 | `scripts/validate_keyfields_import.py` | 导入契约校验 |
 | `scripts/export_reviewed_keyfields.py` | 审核 annotation 的结构化导出 |
 | `scripts/keyfields_schema.py` | 版本化 14 字段契约 |
-| `scripts/run_optimized_region_trial.py` | 当前提取器仍依赖的几何行分组与保守提取函数 |
-| `scripts/run_tax_invoice_trial.py` | 上述函数仍依赖的历史基础规则；不能直接删除 |
+| `scripts/field_extraction_support.py` | 几何行分组、商品行重建和保守字段候选规则 |
+| `scripts/ocr_text_rules.py` | 共享文字模式和基础字段候选规则 |
 | `start-label-studio.ps1`、`serve-label-studio.py` | 本地服务的环境、数据目录与端口入口 |
 | `label-studio/` | Label Studio 模板 |
 | `tests/` | 确定性提取与契约测试 |

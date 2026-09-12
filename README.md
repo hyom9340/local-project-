@@ -219,8 +219,8 @@ Coordinates are image percentages between 0 and 100. Keep the XML, generator, va
 | `scripts/validate_keyfields_import.py` | Import-contract validation |
 | `scripts/export_reviewed_keyfields.py` | Reviewed annotation export |
 | `scripts/keyfields_schema.py` | Versioned 14-field contract |
-| `scripts/run_optimized_region_trial.py` | Geometry grouping and conservative extraction still used by the current runner |
-| `scripts/run_tax_invoice_trial.py` | Historical base rules still required by that module; do not remove |
+| `scripts/field_extraction_support.py` | Geometry grouping, item-row reconstruction, and conservative field candidates |
+| `scripts/ocr_text_rules.py` | Shared text patterns and basic candidate extraction rules |
 | `start-label-studio.ps1`, `serve-label-studio.py` | Service environment, data paths, and loopback listener |
 | `label-studio/` | Label Studio configuration |
 | `tests/` | Deterministic extraction and contract tests |

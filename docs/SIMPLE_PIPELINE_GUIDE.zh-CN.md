@@ -136,6 +136,8 @@ demo\batch-output\run_<时间戳>\annotations\labelstudio_import.json
 | `scripts\run_pipeline.py` | 按顺序调用标准化、OCR、校验 | 否；批量入口自动调用 |
 | `scripts\normalize_invoice_batch.py` | 转正图片、去 EXIF 方向、生成标准图 | 否 |
 | `scripts\run_keyfields_ocr.py` | PaddleOCR 和 14 字段抽取，生成 JSON | 只有要改字段提取规则时才修改 |
+| `scripts\field_extraction_support.py` | OCR 行分组和商品行重建 | 只有要改商品行规则时才修改 |
+| `scripts\ocr_text_rules.py` | 金额、日期、ABN 等基础文字规则 | 只有要改基础文字规则时才修改 |
 | `scripts\validate_keyfields_import.py` | 检查 JSON 能否匹配 Label Studio XML | 否 |
 | `scripts\export_reviewed_keyfields.py` | 把审核后的原生 JSON 转为最终字段 JSON | 导出时使用 |
 | `scripts\import_to_label_studio.py` | 通过 Access Token 自动创建项目并导入 | 可选，不熟悉时先用网页 Import |

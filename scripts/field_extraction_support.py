@@ -1,4 +1,4 @@
-"""历史区域与商品行 OCR 预标注；分组函数仍被当前入口复用。"""
+"""OCR 文字行分组、商品行重建和保守字段候选规则。"""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 
 from PIL import Image, ImageDraw
-from run_tax_invoice_trial import MONEY, box_for_match, extract
+from ocr_text_rules import MONEY, box_for_match, extract
 
 
 MONEY_FULL = re.compile(r"^(?:AUD\s*)?\$?\s*\d{1,3}(?:,\d{3})*(?:\.\d{2})$", re.I)
@@ -246,8 +246,8 @@ def to_results(fields, width, height):
 
 
 def main():
-    # 保留的旧区域试验入口；当前演示应使用 run_pipeline.py。
-    # 本文件的 group_rows/conservative_fields 仍被当前字段算法调用。
+    # 此命令行入口仅用于开发排查；日常运行使用 run_pipeline.py。
+    # 本文件的 group_rows/conservative_fields 被当前字段算法调用。
     # 字段及分组函数应能被回归测试和离线导出工具独立导入，
     # 仅在执行模型识别入口时需要加载 OCR 库。
     from paddleocr import PaddleOCR

@@ -36,7 +36,7 @@ def extract_fields(lines):
     # 先复用旧提取器的卖方、付款和商品行，再用当前字段规则生成结果。
     # 此层是人工编写的启发式规则；OCR 置信度不等于字段分类正确概率。
     #将 OCR 文字判断为 ABN、日期、总额、商品等字段
-    from run_optimized_region_trial import conservative_fields
+    from field_extraction_support import conservative_fields
     raw = conservative_fields(lines, strict_items=True)
     mapping = {'seller_name':'seller_business_name', 'payment_due_date':'payment_due_date',
                'payment_options':'payment_options'}
@@ -62,7 +62,7 @@ def extract_fields(lines):
         if re.search(r'(?:fully\s+taxable|\ball\b.*\btaxable\b|taxable\s+(?:sale|supply).*\d+\s*%)',text,re.I):
             fields.append(region(line,'taxable_sale_extent'))
     # 先扫描独立文字框，再扫描重建行，处理标题和值分框的情况。
-    from run_optimized_region_trial import group_rows
+    from field_extraction_support import group_rows
     rows = group_rows(lines)
     # rows 是几何重建的物理行，可把分框的标签与金额拼接起来。
     # 后续仍保留原始 lines，能使用独立值框时优先使用原始坐标。

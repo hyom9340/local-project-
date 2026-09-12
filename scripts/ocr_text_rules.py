@@ -1,6 +1,4 @@
-"""历史税务票据 OCR 试验：生成 Label Studio 预测 JSON。
-
-优先标注字段值区域，所有预测仍需人工检查。"""
+"""OCR 文字行的基础金额、日期、ABN 与字段候选规则。"""
 from __future__ import annotations
 
 import argparse
@@ -167,7 +165,7 @@ def to_results(fields: list[dict], width: int, height: int) -> list[dict]:
 
 
 def main():
-    # 历史命令行入口，使用 data.ocr；不能直接假定兼容当前 $image 模板。
+    # 开发排查入口，使用 data.ocr；日常批处理使用 run_pipeline.py。
     # 回归测试也会导入字段辅助函数，
     # 因此只在实际 OCR 命令入口加载 PaddleOCR。
     from paddleocr import PaddleOCR
