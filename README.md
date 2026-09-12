@@ -219,7 +219,7 @@ The repository launcher configures `data/app/` for application data and `data/so
 
 Back up application data, referenced images, and native JSON exports. Structured field exports alone are not a complete Label Studio backup. Closing the browser does not stop the service; verify the process recorded in the PID file before stopping it.
 
-Use `git status --short` and `git ls-files --others --exclude-standard` before publishing. The sample at `demo/selected-input/ti-photo-1.jpg` is included; `.gitignore` does not detect or redact private receipts placed elsewhere. No open-source license has been selected; the maintainer should add LICENSE when choosing reuse terms.
+Use `git status --short` and `git ls-files --others --exclude-standard` before publishing. The sample at `demo/selected-input/ti-photo-13.jpg` is included; `.gitignore` does not detect or redact private receipts placed elsewhere. No open-source license has been selected; the maintainer should add LICENSE when choosing reuse terms.
 
 ## Development and reproducibility
 
@@ -232,3 +232,4 @@ Lock files record the development environment. Tests and an OCR run have passed 
 This is a human-in-the-loop OCR baseline, not a trained accounting or tax-decision system. OCR text, grouping, and field proposals can be incorrect. Review every annotation before using it as training data or accounting evidence.
 
 Observed gaps include split receipt-number detection, ABN text merged with a preceding word, expense-date omission, APPROVED not mapping automatically to paid, and weight continuation lines becoming extra items. Complex layouts and multiline buyer details require review. Package weight is not necessarily purchased quantity, and GST must not be guessed from the total. The release aims to reproduce the workflow and data contract, not byte-identical cross-machine results or a measured dataset-wide accuracy level.
+

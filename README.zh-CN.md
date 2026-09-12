@@ -235,7 +235,7 @@ py -3.10 -m venv .venv-labelstudio
 
 迁移或备份时保留 Label Studio 应用数据、相关图片和原生 JSON 导出，不能只保留结构化字段文件。若要停止后台服务，先通过 PID 文件核对对应进程确为本次 Label Studio，再停止该进程；关闭浏览器并不会停止服务。
 
-上传前用 `git status --short` 和 `git ls-files --others --exclude-standard` 检查候选文件。示例图片 `demo/selected-input/ti-photo-1.jpg` 会被提交；`.gitignore` 不会自动识别或脱敏其他位置的私人票据。仓库未指定开源许可证，如需公开授权复用，应由维护者选择并添加 LICENSE。
+上传前用 `git status --short` 和 `git ls-files --others --exclude-standard` 检查候选文件。示例图片 `demo/selected-input/ti-photo-13.jpg` 会被提交；`.gitignore` 不会自动识别或脱敏其他位置的私人票据。仓库未指定开源许可证，如需公开授权复用，应由维护者选择并添加 LICENSE。
 
 ## 开发与扩展
 
@@ -248,3 +248,4 @@ py -3.10 -m venv .venv-labelstudio
 已观察到的边界包括分框收据编号漏检、OCR 将 ABN 与前文粘连后漏检、购买日期未自动兼作费用日期、APPROVED 未自动识别为 paid，以及商品重量续行被拆成额外商品。金额格式、跨行买方信息、商品合并和复杂版式仍需人工处理。票据上的包装重量不等于购买数量，GST 金额也不应由总额猜测。
 
 本版本目标是复现处理流程和数据契约；尚未提供跨机器完全一致输出保证、独立新机部署验收或完整数据集的性能指标。
+

@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-if (!$Image) { $Image = Join-Path $PSScriptRoot 'selected-input\ti-photo-1.jpg' }
+if (!$Image) { $Image = Join-Path $PSScriptRoot 'selected-input\ti-photo-13.jpg' }
 if (!$OutputRoot) { $OutputRoot = Join-Path $PSScriptRoot 'demo-output' }
 
 $python = Join-Path $repo '.venv-ocr\Scripts\python.exe'
