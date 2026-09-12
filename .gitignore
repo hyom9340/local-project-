@@ -19,6 +19,8 @@ archive/
 
 # Generated OCR/Label Studio artifacts and logs
 demo/demo-output/
+demo/batch-output/
+demo/*-check/
 demo/pipeline-output*/
 demo/field-validation-*/
 demo/annotation-import-validation/

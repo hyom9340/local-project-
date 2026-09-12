@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [string]$Image,
-    [string]$OutputRoot
+    [string]$OutputRoot,
+    [int]$Limit = 3
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,5 +16,5 @@ if (!(Test-Path -LiteralPath $python)) { throw "Missing OCR environment: $python
 if (!(Test-Path -LiteralPath $Image -PathType Leaf)) { throw "Image not found: $Image" }
 
 $env:PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK = 'True'
-& $python (Join-Path $repo 'scripts\run_pipeline.py') --image $Image --output-root $OutputRoot
+& $python (Join-Path $repo 'scripts\run_pipeline.py') --image $Image --output-root $OutputRoot --limit $Limit
 if ($LASTEXITCODE -ne 0) { throw 'Pipeline failed. See the generated pipeline-report.json.' }

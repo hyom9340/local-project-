@@ -67,7 +67,15 @@ Missing strings are `""`, missing item lists are `[]`, and unknown booleans are 
 
 ## Quick start
 
-Use Python 3.10. Create an OCR environment and install the locked dependencies:
+After cloning, use the one-time setup command. It creates separate OCR and Label Studio environments and installs the locked packages:
+
+```powershell
+& .\setup.ps1
+```
+
+Use `& .\setup.ps1 -SkipLabelStudio` when only OCR is needed. It requires 64-bit Python 3.10 available as `py -3.10`.
+
+The equivalent manual OCR setup is:
 
 ```powershell
 py -3.10 -m venv .venv-ocr
@@ -87,9 +95,23 @@ Process your own image:
 & .\.venv-ocr\Scripts\python.exe .\scripts\run_pipeline.py --image "D:\Invoices\receipt.jpg" --output-root ".\demo\pipeline-output-custom"
 ```
 
-`demo/run_demo.ps1` wraps this single-image entry point and accepts `-Image` and `-OutputRoot`. It has no batch `-Limit` argument.
+`demo/run_demo.ps1` wraps the single-image entry point and accepts `-Image`, `-OutputRoot`, and `-Limit`.
 
-For a batch, place images in `data/raw`, then run:
+### Batch input and output
+
+Use the dedicated batch wrapper with a folder of PNG/JPG/JPEG files. It scans direct child files only. Every invocation creates a timestamped run below `-OutputRoot`:
+
+```powershell
+& .\demo\run_batch.ps1 -InputFolder "D:\Invoices\incoming" -OutputRoot ".\demo\batch-output" -Limit 100
+```
+
+The import file is written to `demo\batch-output\run_<timestamp>\annotations\labelstudio_import.json`. The equivalent Python command is:
+
+```powershell
+& .\.venv-ocr\Scripts\python.exe .\scripts\run_pipeline.py --image "D:\Invoices\incoming" --output-root ".\demo\batch-output" --limit 100
+```
+
+The lower-level three-command workflow is:
 
 ```powershell
 & .\.venv-ocr\Scripts\python.exe .\scripts\normalize_invoice_batch.py ".\data\raw" ".\demo\demo-output\batch-01\normalized" --manifest ".\demo\demo-output\batch-01\normalization.manifest.json" --max-side 1280
@@ -99,7 +121,7 @@ For a batch, place images in `data/raw`, then run:
 
 The output `labelstudio_import.json` uses top-level `annotations`, not `predictions`. Each region has an editable `transcription` value in the Label Studio region list.
 
-Batch inputs are direct files, not recursively discovered. Normalization processes all supported files; OCR uses `--limit` (default 3). Use a fresh output directory for each batch and keep input and normalized directories separate. Avoid duplicate stems such as `receipt.jpg` and `receipt.png`, because raw results and previews use the stem as their filename.
+Batch inputs are direct files, not recursively discovered. The pipeline copies and normalizes every supported input file, then applies `--limit` to OCR; the manifest may list more files than the generated task count. Avoid duplicate stems such as `receipt.jpg` and `receipt.png`, because raw results and previews use the stem as their filename.
 
 ## Output files
 
@@ -135,7 +157,7 @@ Open [local Label Studio](http://localhost:8080) and create your own local accou
 
 The launcher reuses a healthy service already on port 8080 without checking its database location. If you see old projects, verify which instance is running. The repository launcher still requires its `.venv-labelstudio` environment to exist.
 
-1. Create a dedicated project. In Settings → Labeling Interface, paste the complete contents of `label-studio/keyfields_label_config.xml` into the code editor and save. Avoid overwriting a historical project with a different schema.
+1. Create a dedicated project. In Settings → Labeling Interface, paste the complete contents of `label-studio/keyfields_label_config.xml` into the code editor and save. The task JSON does not install the project's Labeling Interface, so an incompatible project cannot display these fields correctly.
 2. Review the generated preview images before import.
 3. Import `labelstudio_import.json`.
 4. Open a task, select its imported annotation, and inspect the Regions list. Correct labels, boxes, and `transcription` values. `item_group` is an auxiliary item-row number.
@@ -145,6 +167,28 @@ The launcher reuses a healthy service already on port 8080 without checking its 
 ```powershell
 & .\.venv-ocr\Scripts\python.exe .\scripts\export_reviewed_keyfields.py ".\demo\demo-output\reviewed-export.json" ".\demo\demo-output\reviewed-fields.json"
 ```
+
+If the UI cannot save the Labeling Interface, copy an Access Token from Label Studio's Account & Settings page and create a compatible project plus import all tasks through the local API:
+
+```powershell
+$env:LABEL_STUDIO_API_KEY = "your local Access Token"
+& .\.venv-ocr\Scripts\python.exe .\scripts\import_to_label_studio.py `
+  ".\demo\batch-output\run_<timestamp>\annotations\labelstudio_import.json" `
+  --title "Tax Invoice OCR Review"
+```
+
+The script prints the created project URL. Keep the token only in the current terminal environment and never commit it.
+
+For a one-command batch run plus compatible-project creation, start Label Studio, obtain an Access Token, then run:
+
+```powershell
+& .\demo\run_batch_and_import.ps1 `
+  -InputFolder "D:\Invoices\incoming" `
+  -OutputRoot ".\demo\batch-output" `
+  -Limit 100
+```
+
+Set `$env:LABEL_STUDIO_API_KEY = "your local Access Token"` before running it. The script starts Label Studio, completes local OCR and validation, then creates a new project and imports that run's `labelstudio_import.json`.
 
 Imported annotations are OCR drafts and carry `meta.annotation_origin: ocr_draft_needs_review`; do not use them as training truth until they have been reviewed.
 

@@ -17,20 +17,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--image', type=Path, default=ROOT / 'demo/selected-input/ti-photo-13.jpg')
     parser.add_argument('--output-root', type=Path, default=ROOT / 'demo/pipeline-output')
+    parser.add_argument('--limit', type=int, default=3, help='Maximum number of images to process')
     args = parser.parse_args()
-    if not args.image.is_file():
-        parser.error(f'Image not found: {args.image}')
+    if args.limit < 1:
+        parser.error('--limit must be positive')
+    if not args.image.exists() or not (args.image.is_file() or args.image.is_dir()):
+        parser.error(f'Image or folder not found: {args.image}')
     run = args.output_root.resolve() / datetime.now().strftime('run_%Y%m%d_%H%M%S_%f')
     source = run / 'input'
     source.mkdir(parents=True)
-    shutil.copy2(args.image, source / args.image.name)
+    inputs = [args.image] if args.image.is_file() else sorted(
+        p for p in args.image.iterdir() if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'})
+    if not inputs:
+        parser.error('Input folder contains no PNG/JPEG images')
+    stems = [image.stem.casefold() for image in inputs]
+    if len(stems) != len(set(stems)):
+        parser.error('Input folder contains duplicate filename stems; rename files such as receipt.jpg and receipt.png')
+    for image in inputs:
+        shutil.copy2(image, source / image.name)
     normalized = run / 'normalized'
     annotations = run / 'annotations'
     env = dict(os.environ, PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK='True', PYTHONIOENCODING='utf-8')
     stages = [
         # 按顺序执行：标准化先确定坐标空间，OCR生成字段，最后校验导入合约。
         ('normalize', 'normalize_invoice_batch.py', [source, normalized, '--manifest', run / 'normalization.manifest.json', '--max-side', '1280']),
-        ('ocr', 'run_keyfields_ocr.py', [normalized, '--output-dir', annotations, '--limit', '1']),
+        ('ocr', 'run_keyfields_ocr.py', [normalized, '--output-dir', annotations, '--limit', str(args.limit)]),
         ('validate', 'validate_keyfields_import.py', [annotations / 'labelstudio_import.json', ROOT / 'label-studio/keyfields_label_config.xml']),
     ]
     report = {'input': str(args.image.resolve()), 'run': str(run), 'stages': [], 'status': 'running'}

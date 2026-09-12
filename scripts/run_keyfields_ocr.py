@@ -152,6 +152,9 @@ def main():
     images=sorted((x for x in args.input_dir.iterdir() if x.is_file() and x.suffix.lower() in {'.png','.jpg','.jpeg'}),key=lambda x:[int(s) if s.isdigit() else s for s in re.split(r'(\d+)',x.name)])[:args.limit]
     if args.limit<1 or not images:
         p.error('Provide a positive limit and a folder containing images')
+    stems = [image.stem.casefold() for image in images]
+    if len(stems) != len(set(stems)):
+        p.error('Input contains duplicate filename stems; rename files such as receipt.jpg and receipt.png')
     args.output_dir.mkdir(parents=True,exist_ok=True)
     for folder in ['previews','raw']:
         (args.output_dir/folder).mkdir(exist_ok=True)

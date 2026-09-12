@@ -81,7 +81,15 @@ OCR 和 Label Studio 任务使用同一份标准化图片字节，JSON 通过 da
 
 ## 快速开始
 
-使用 Python 3.10，创建 OCR 环境并安装锁定版本依赖：
+克隆仓库后，先执行一次环境初始化。它会分别创建 OCR 与 Label Studio 虚拟环境，并安装锁定依赖：
+
+```powershell
+& .\setup.ps1
+```
+
+只需要 OCR 时使用 `& .\setup.ps1 -SkipLabelStudio`。系统必须已安装 64 位 Python 3.10，并可通过 `py -3.10` 调用。
+
+以下是等价的手动 OCR 环境安装方式：
 
 ```powershell
 py -3.10 -m venv .venv-ocr
@@ -101,9 +109,29 @@ py -3.10 -m venv .venv-ocr
 & .\.venv-ocr\Scripts\python.exe .\scripts\run_pipeline.py --image "D:\Invoices\receipt.jpg" --output-root ".\demo\pipeline-output-custom"
 ```
 
-也可以运行 `demo/run_demo.ps1`，它只是单图流水线包装器，接受 `-Image` 和 `-OutputRoot`，不提供批量 `-Limit` 参数。
+也可以运行 `demo/run_demo.ps1`，它是单图流水线包装器，接受 `-Image`、`-OutputRoot` 和 `-Limit` 参数。
 
-批量处理自定义目录（先把图片放入 `data/raw`，示例路径无需手写尖括号占位符）：
+### 批量输入和输出
+
+最简单的批量入口是 `demo/run_batch.ps1`。`-InputFolder` 是包含 PNG/JPG/JPEG 的输入目录，只扫描该目录的直接子文件；`-OutputRoot` 是所有批次结果的根目录；`-Limit` 是本次最多 OCR 的图片数。
+
+```powershell
+& .\demo\run_batch.ps1 -InputFolder "D:\Invoices\incoming" -OutputRoot ".\demo\batch-output" -Limit 100
+```
+
+每次运行会在输出根目录创建独立的 `run_<时间戳>`，不会覆盖之前的批次。实际可导入文件位于：
+
+```text
+demo\batch-output\run_<时间戳>\annotations\labelstudio_import.json
+```
+
+也可以直接调用 Python：
+
+```powershell
+& .\.venv-ocr\Scripts\python.exe .\scripts\run_pipeline.py --image "D:\Invoices\incoming" --output-root ".\demo\batch-output" --limit 100
+```
+
+底层三步批量命令如下（先把图片放入 `data/raw`）：
 
 ```powershell
 & .\.venv-ocr\Scripts\python.exe .\scripts\normalize_invoice_batch.py ".\data\raw" ".\demo\demo-output\batch-01\normalized" --manifest ".\demo\demo-output\batch-01\normalization.manifest.json" --max-side 1280
@@ -113,7 +141,7 @@ py -3.10 -m venv .venv-ocr
 
 输出的 `labelstudio_import.json` 使用顶层 `annotations`，不使用 `predictions`。每个区域在 Label Studio 的区域列表中都有可查看、可修改的 `transcription` value。
 
-批量脚本只扫描输入目录的直接子文件，不递归处理子目录。`--limit` 限制 OCR 图片数，默认 3；标准化阶段处理全部支持的图片。每次使用新的批次输出目录，输入目录与标准化输出目录应不同。当前按文件 stem 命名原始结果与预览，避免在同一批次放入 `receipt.jpg` 和 `receipt.png` 等同名文件。
+批量脚本不递归处理子目录。pipeline 会复制并标准化输入目录内全部支持图片，再按 `--limit` 选择 OCR 数量；因此 manifest 可能包含的图片数多于最终任务数。当前按文件 stem 命名原始结果与预览，避免在同一批次放入 `receipt.jpg` 和 `receipt.png` 等同名文件。
 
 ## 运行产物
 
@@ -136,6 +164,12 @@ run_<时间戳>/
 
 ## Label Studio 审核
 
+完整的逐步部署、项目配置、导入、审核和导出说明见 [Label Studio 本机部署与审核教程](docs/LABEL_STUDIO_SETUP.zh-CN.md)。
+
+第一次使用本项目，请优先阅读 [从零试运行指南](docs/BEGINNER_TRIAL_GUIDE.zh-CN.md)。它从下载项目到审核导出逐步说明完整链路。
+
+日常操作与代码文件位置，请阅读更短的 [简明操作手册](docs/SIMPLE_PIPELINE_GUIDE.zh-CN.md)。
+
 在克隆后的仓库中创建独立 Label Studio 环境。数据库、上传文件和媒体目录均被 Git 忽略，因此每位使用者都有独立的本地实例：
 
 ```powershell
@@ -149,7 +183,7 @@ py -3.10 -m venv .venv-labelstudio
 
 如果端口 8080 已有健康服务响应，启动器会复用该服务，并不会验证其数据库是否属于此仓库。看到历史项目时，应先确认正在使用的实例。仓库启动器本身还要求 `.venv-labelstudio` 已存在。
 
-1. 新建专用项目，在 Settings → Labeling Interface 的代码编辑区粘贴 `label-studio/keyfields_label_config.xml` 的完整内容并保存。旧项目字段不同，不要直接覆盖已有标注项目。
+1. 新建专用项目，在 Settings → Labeling Interface 的代码编辑区粘贴 `label-studio/keyfields_label_config.xml` 的完整内容并保存。输出 JSON 不携带项目的 Labeling Interface；目标项目没有这份模板时不能直接导入并正确显示字段。
 2. 在导入前检查生成的预览图。
 3. 导入 `labelstudio_import.json`。
 4. 打开任务并选择导入的 annotation，在 Regions 列表中查看和修改 `transcription`。应能看到实际文字输入框，而不只有字段名。`item_group` 是商品行的辅助编号。
@@ -159,6 +193,28 @@ py -3.10 -m venv .venv-labelstudio
 ```powershell
 & .\.venv-ocr\Scripts\python.exe .\scripts\export_reviewed_keyfields.py ".\demo\demo-output\reviewed-export.json" ".\demo\demo-output\reviewed-fields.json"
 ```
+
+如果界面无法设置 Labeling Interface，可以使用 API 一次性创建兼容项目并导入。先在 Label Studio 的 Account & Settings 页面复制 Access Token，然后在当前 PowerShell 会话中运行：
+
+```powershell
+$env:LABEL_STUDIO_API_KEY = "你的本机Access Token"
+& .\.venv-ocr\Scripts\python.exe .\scripts\import_to_label_studio.py `
+  ".\demo\batch-output\run_<时间戳>\annotations\labelstudio_import.json" `
+  --title "Tax Invoice OCR Review"
+```
+
+脚本会读取仓库内的 14 字段 XML，创建新项目并导入全部 annotation tasks，最后打印项目 URL。Token 只放在当前终端环境变量中，不要写进代码、README 或 Git。
+
+如果希望一次完成“批量 OCR → 校验 → 创建正确配置的 Label Studio 项目 → 导入”，先启动 Label Studio 并取得 Access Token，再运行：
+
+```powershell
+& .\demo\run_batch_and_import.ps1 `
+  -InputFolder "D:\Invoices\incoming" `
+  -OutputRoot ".\demo\batch-output" `
+  -Limit 100
+```
+
+运行前设置 `$env:LABEL_STUDIO_API_KEY = "你的本机Access Token"`。该脚本会启动 Label Studio，完成本地 OCR 与格式校验，成功后才会创建新的项目并导入本次运行生成的 `labelstudio_import.json`。
 
 导入的 annotation 是 OCR 草稿，带有 `meta.annotation_origin: ocr_draft_needs_review`。在人工审核前，不能将它作为训练真值。
 
