@@ -15,7 +15,7 @@ def main():
     # 默认固定一张演示图；路径相对本文件定位，与 PyCharm 工作目录无关。
     # 每次创建独立时间戳目录，输入副本、标准图、预测和报告集中保存。
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--image', type=Path, default=ROOT / 'demo/selected-input/ti-photo-1.jpg')
+    parser.add_argument('--image', type=Path, default=ROOT / 'demo/selected-input/ti-photo-13.jpg')
     parser.add_argument('--output-root', type=Path, default=ROOT / 'demo/pipeline-output')
     args = parser.parse_args()
     if not args.image.is_file():
