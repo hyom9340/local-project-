@@ -1,0 +1,40 @@
+<View>
+  <Header value="Key Fields: 14 fields. Line items are complete item rows. Boolean transcription: true/false; unknown stays empty. Threshold evidence uses the total amount box." />
+  <Image name="image" value="$image" />
+  <Labels name="label" toName="image">
+    <Label value="document_number" background="#9673A6" />
+    <Label value="total_cost" background="#00A6A6" />
+    <Label value="seller_business_name" background="#D79B00" />
+    <Label value="date_of_expense" background="#CC5500" />
+    <Label value="date_of_issue" background="#CC0000" />
+    <Label value="line_items" background="#E69138" />
+    <Label value="paid" background="#674EA7" />
+    <Label value="is_total_cost_equal_to_or_higher_than_1000" background="#F1C232" />
+    <Label value="seller_abn" background="#B45F06" />
+    <Label value="gst" background="#6AA84F" />
+    <Label value="payment_due_date" background="#45818E" />
+    <Label value="payment_options" background="#8E7CC3" />
+    <Label value="buyer_identity" background="#C27BA0" />
+    <Label value="taxable_sale_extent" background="#76A5AF" />
+  </Labels>
+  <Rectangle name="bbox" toName="image" strokeWidth="2" />
+  <TextArea name="transcription" toName="image" perRegion="true" editable="true" rows="2" displayMode="region-list" />
+  <TextArea name="item_group" toName="image" perRegion="true" editable="true" rows="1" placeholder="Item group (1, 2, ...)" />
+  <Header value="After checking the full image, select fields confirmed absent. OCR non-detection alone is not absence." />
+  <Choices name="confirmed_absent" toName="image" choice="multiple" showInline="true">
+    <Choice value="document_number" />
+    <Choice value="total_cost" />
+    <Choice value="seller_business_name" />
+    <Choice value="date_of_expense" />
+    <Choice value="date_of_issue" />
+    <Choice value="line_items" />
+    <Choice value="paid" />
+    <Choice value="is_total_cost_equal_to_or_higher_than_1000" />
+    <Choice value="seller_abn" />
+    <Choice value="gst" />
+    <Choice value="payment_due_date" />
+    <Choice value="payment_options" />
+    <Choice value="buyer_identity" />
+    <Choice value="taxable_sale_extent" />
+  </Choices>
+</View>
