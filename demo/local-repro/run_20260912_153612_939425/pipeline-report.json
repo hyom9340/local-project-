@@ -1,0 +1,19 @@
+{
+  "input": "C:\\Users\\James\\OneDrive\\附件\\Image\\tax-invoice-ocr-label-studio\\demo\\selected-input\\ti-photo-13.jpg",
+  "run": "C:\\Users\\James\\OneDrive\\附件\\Image\\tax-invoice-ocr-label-studio\\demo\\local-repro\\run_20260912_153612_939425",
+  "stages": [
+    {
+      "name": "normalize",
+      "status": "passed"
+    },
+    {
+      "name": "ocr",
+      "status": "passed"
+    },
+    {
+      "name": "validate",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

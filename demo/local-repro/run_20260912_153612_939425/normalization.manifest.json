@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "source_name": "ti-photo-13.jpg",
+      "source_sha256": "69d82d10e5c1482bf1db50032fa0f933529442df50a3edbea4d481d0dd9d6f5f",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "source_exif_orientation": 6,
+      "normalized_name": "ti-photo-13.jpg",
+      "normalized_sha256": "f2026e3c1fc9e7d3d960785d6807a8b10e8fe0532db04db9d669c195ba11c2ff",
+      "normalized_size": [
+        960,
+        1280
+      ],
+      "normalized_exif_orientation": null
+    }
+  ]
+}

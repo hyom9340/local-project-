@@ -1,0 +1,46 @@
+[
+  {
+    "source_name": "ti-photo-13.jpg",
+    "source_path": "C:\\Users\\James\\OneDrive\\附件\\Image\\tax-invoice-ocr-label-studio\\demo\\local-repro\\run_20260912_153612_939425\\normalized\\ti-photo-13.jpg",
+    "sha256": "f2026e3c1fc9e7d3d960785d6807a8b10e8fe0532db04db9d669c195ba11c2ff",
+    "width": 960,
+    "height": 1280,
+    "annotation_origin": "ocr_draft_needs_review",
+    "structured_output": {
+      "document_number": "7287",
+      "total_cost": "$15.48",
+      "seller_business_name": "Coles Supermarkets Australia Pty Ltd",
+      "date_of_expense": "",
+      "date_of_issue": "14/08/2026",
+      "line_items": [
+        "HASS AVOCADO 1EACH 6.60\n3 @ $2.20 EACH",
+        "POTATOES CREME GOLD PERKG 3.73\n0.746 kg NET @ $5.00/kg",
+        "COLES DAIRY FC MILK 3LITRE 5.15"
+      ],
+      "paid": null,
+      "is_total_cost_equal_to_or_higher_than_1000": false,
+      "seller_abn": "45 004 189 708",
+      "gst": "$0.00; GST INCLUDED IN TOTAL",
+      "payment_due_date": "",
+      "payment_options": "EFT; MASTERCARD; eftpos",
+      "buyer_identity": "",
+      "taxable_sale_extent": ""
+    },
+    "field_status": {
+      "document_number": "detected_unreviewed",
+      "total_cost": "detected_unreviewed",
+      "seller_business_name": "detected_unreviewed",
+      "date_of_expense": "not_detected_needs_review",
+      "date_of_issue": "detected_unreviewed",
+      "line_items": "detected_unreviewed",
+      "paid": "not_detected_needs_review",
+      "is_total_cost_equal_to_or_higher_than_1000": "detected_unreviewed",
+      "seller_abn": "detected_unreviewed",
+      "gst": "detected_unreviewed",
+      "payment_due_date": "not_detected_needs_review",
+      "payment_options": "detected_unreviewed",
+      "buyer_identity": "not_detected_needs_review",
+      "taxable_sale_extent": "not_detected_needs_review"
+    }
+  }
+]
