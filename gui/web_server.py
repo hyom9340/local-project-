@@ -1,5 +1,6 @@
 """Browser GUI on localhost; expose through the instance's authenticated proxy."""
 import argparse
+import importlib.util
 import io
 import json
 import math
@@ -15,6 +16,14 @@ from backend import (ROOT, checkpoints, model_info, episode, configure_delay,
                      FastMultiTelloEnv, mt, task)
 
 STATIC = Path(__file__).parent / 'web'
+
+
+def gazebo_available():
+    """True only where the gz Python bindings exist (i.e. a Linux Gazebo install)."""
+    try:
+        return importlib.util.find_spec('gz') is not None
+    except (ImportError, ValueError, AttributeError):
+        return False
 
 
 def clean(value):
@@ -48,8 +57,9 @@ class Flight:
                     continue
 
     def public_catalog(self):
-        return {k:[{**v, 'path':str(Path(v['path']).relative_to(ROOT))} for v in values]
-                for k,values in self.catalog.items()}
+        profiles = {k:[{**v, 'path':str(Path(v['path']).relative_to(ROOT))} for v in values]
+                    for k,values in self.catalog.items()}
+        return dict(profiles=profiles, gazebo=gazebo_available())
 
     def validate(self, data):
         profile = data.get('profile')
@@ -58,6 +68,8 @@ class Flight:
         if mode not in ('manual','ai'): raise ValueError('Invalid control mode.')
         if renderer not in ('fast','gazebo'): raise ValueError('Invalid renderer.')
         if renderer == 'gazebo' and profile != 'tello': raise ValueError('M30 currently supports Fast simulation only.')
+        if renderer == 'gazebo' and not gazebo_available():
+            raise ValueError('Gazebo rendering needs the gz Python bindings (Linux only). Choose Fast simulation.')
         def number(key, low, high):
             value = float(data[key])
             if not math.isfinite(value) or not low <= value <= high:
