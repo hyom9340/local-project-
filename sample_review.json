@@ -1,0 +1,6 @@
+{
+  "reviewer": "assistant_visual_inspection",
+  "purpose": "Confirm original document identity and orientation only; not ground truth",
+  "accepted": ["cc-photo-4", "cc-photo-6", "ti-photo-28", "ti-photo-29", "ti-photo-30", "r-file-1", "r-file-2", "r-file-3"],
+  "rejected": {"cc-photo-5": "Original photo is BP MASCOT 2266; Azure result is K KIM. Same filename and dimensions but different document."}
+}

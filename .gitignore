@@ -1,0 +1,8 @@
+.venv-paddle-native/
+__pycache__/
+*.pyc
+runs/
+ls-trial-data/label_studio.sqlite3
+ls-trial-data/media/
+.idea/
+.run/

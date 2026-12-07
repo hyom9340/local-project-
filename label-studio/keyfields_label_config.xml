@@ -1,0 +1,44 @@
+<View>
+  <Header value="Key Fields - each box colour represents its field label. Tax Invoice may intentionally have both document_type and document_title because one visible phrase is evidence for two requirements." />
+  <Image name="image" value="$image" />
+  <Labels name="label" toName="image">
+    <Label value="document_type" background="#6C8EBF" hint="Document type" />
+    <Label value="document_number" background="#9673A6" hint="Document number / unique invoice number" />
+    <Label value="total_including_gst" background="#00A6A6" hint="Total cost including GST" />
+    <Label value="document_title" background="#3C78D8" hint="The words Tax Invoice" />
+    <Label value="seller_business_name" background="#D79B00" hint="Seller's business name" />
+    <Label value="seller_abn" background="#B45F06" hint="Seller's ABN" />
+    <Label value="date_of_issue" background="#CC0000" hint="Date of issue" />
+    <Label value="line_items.description" background="#E69138" hint="Short description of what you sold" />
+    <Label value="line_items.quantity" background="#674EA7" hint="Quantity" />
+    <Label value="line_items.cost" background="#F1C232" hint="Cost including GST if applicable" />
+    <Label value="gst_amount" background="#6AA84F" hint="GST shown separately" />
+    <Label value="gst_included_statement" background="#A64D79" hint="Statement that total price includes GST" />
+    <Label value="payment_due_date" background="#45818E" hint="Payment due date" />
+    <Label value="payment_options" background="#8E7CC3" hint="Payment options" />
+    <Label value="buyer_identity_or_abn" background="#C27BA0" hint="Buyer's identity or ABN (&gt;= $1,000 column)" />
+    <Label value="taxable_sale_extent" background="#76A5AF" hint="Extent to which each sale is taxable (&gt;= $1,000 column)" />
+  </Labels>
+  <Rectangle name="bbox" toName="image" strokeWidth="2" />
+  <TextArea name="transcription" toName="image" perRegion="true" editable="true" rows="2" displayMode="region-list" />
+  <TextArea name="item_group" toName="image" perRegion="true" editable="true" rows="1" placeholder="Item group (1, 2, ...)" />
+  <Header value="After checking the full image, select fields confirmed absent. OCR non-detection alone is not absence." />
+  <Choices name="confirmed_absent" toName="image" choice="multiple" showInline="true">
+    <Choice value="document_type" />
+    <Choice value="document_number" />
+    <Choice value="total_including_gst" />
+    <Choice value="document_title" />
+    <Choice value="seller_business_name" />
+    <Choice value="seller_abn" />
+    <Choice value="date_of_issue" />
+    <Choice value="line_items.description" />
+    <Choice value="line_items.quantity" />
+    <Choice value="line_items.cost" />
+    <Choice value="gst_amount" />
+    <Choice value="gst_included_statement" />
+    <Choice value="payment_due_date" />
+    <Choice value="payment_options" />
+    <Choice value="buyer_identity_or_abn" />
+    <Choice value="taxable_sale_extent" />
+  </Choices>
+</View>
